@@ -40,9 +40,9 @@
 <script src="jardim.js"></script>
 <script>
 
-var G=[['Corpo',['leve','cansado','tenso','agitado','com energia','pesado']],['Mente',['clara','acelerada','dispersa','tranquila','sobrecarregada']],['Emoção',['calma','ansiosa','triste','alegre','irritada','grata','sem nome']]];
-var COR={calma:'#8fae9a',ansiosa:'#c0765a',triste:'#7b8fb0',alegre:'#e0b255',irritada:'#b5503f',grata:'#c49a5a','sem nome':'#a9a39a'};
-var MS={calma:['Que bom sentir calma. Guarde essa sensação.',''],ansiosa:['Esse momento pode passar. Que tal uma pausa para o corpo?','respirar.html|Respirar por 1 minuto'],triste:['Tudo bem não estar bem hoje. Se sentir vontade, a Cris está por aqui para conversar.','cadastro.html?i=Psicoterapia|Falar com a Cris'],alegre:['Que alegria! Registre o que trouxe isso.',''],irritada:['A irritação também avisa algo. Que tal respirar um pouco antes de reagir?','respirar.html|Respirar por 1 minuto'],grata:['Gratidão faz bem. Obrigada por parar para sentir.',''],'sem nome':['Nem tudo tem nome, e está tudo bem. Vamos escutar o corpo.','corpo.html|Escanear o corpo']};
+var G=[['Corpo',['corpo leve','corpo cansado','corpo tenso','corpo agitado','com energia','corpo pesado']],['Mente',['mente clara','mente acelerada','mente dispersa','mente tranquila','mente sobrecarregada']],['Emoção',['com calma','com ansiedade','com tristeza','com alegria','com irritação','com gratidão','sem nome']]];
+var COR={'com calma':'#8fae9a','com ansiedade':'#c0765a','com tristeza':'#7b8fb0','com alegria':'#e0b255','com irritação':'#b5503f','com gratidão':'#c49a5a','sem nome':'#a9a39a'};
+var MS={'com calma':['Que bom esse momento de calma. Guarde essa sensação.',''],'com ansiedade':['Esse momento pode passar. Que tal uma pausa para o corpo?','respirar.html|Respirar por 1 minuto'],'com tristeza':['Tudo bem não estar bem hoje. Se sentir vontade, a Cris está por aqui para conversar.','cadastro.html?i=Psicoterapia|Falar com a Cris'],'com alegria':['Que alegria! Registre o que trouxe isso.',''],'com irritação':['A irritação também avisa algo. Que tal respirar um pouco antes de reagir?','respirar.html|Respirar por 1 minuto'],'com gratidão':['Gratidão faz bem. Obrigada por parar para sentir.',''],'sem nome':['Nem tudo tem nome, e está tudo bem. Vamos escutar o corpo.','corpo.html|Escanear o corpo']};
 var KEY='cs_checkin',H=[],S={};
 try{H=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 var gr=document.getElementById('gr');
@@ -56,7 +56,7 @@ function hist(){
 }
 document.getElementById('reg').onclick=function(){
   var e={d:Date.now(),c:S[0],m:S[1],e:S[2]};H.push(e);H=H.slice(-60);try{localStorage.setItem(KEY,JSON.stringify(H))}catch(x){}
-  var m=MS[e.e],h='<div class="res fade"><p>Hoje: corpo <b>'+e.c+'</b>, mente <b>'+e.m+'</b>, emoção <b>'+e.e+'</b>.</p><p style="margin-top:8px">'+m[0]+'</p>';
+  var m=MS[e.e],h='<div class="res fade"><p>Hoje: <b>'+e.c+'</b>, <b>'+e.m+'</b>, <b>'+e.e+'</b>.</p><p style="margin-top:8px">'+m[0]+'</p>';
   if(m[1]){var p=m[1].split('|');h+='<a class="btn ouro" href="'+p[0]+'">'+p[1]+'</a>'}
   document.getElementById('res').innerHTML=h+'</div>';
   hist();plantou('check');this.disabled=true;

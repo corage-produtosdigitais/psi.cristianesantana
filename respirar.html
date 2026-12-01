@@ -31,7 +31,7 @@
     <label for="dur">Tempo</label>
     <select id="dur"><option value="60">1 minuto</option><option value="180" selected>3 minutos</option><option value="300">5 minutos</option></select>
   </div>
-  <div class="orbe" id="orbe"><i></i><i></i><i></i><b id="txt">Pronta?</b></div>
+  <div class="orbe" id="orbe"><i></i><i></i><i></i><b id="txt">Vamos?</b></div>
   <div class="conta" id="conta"></div>
   <div class="fase" id="fase">Sente com a coluna confortável e os ombros soltos.</div>
   <button class="btn" id="go">Começar</button>
@@ -42,9 +42,10 @@
 <script src="jardim.js"></script>
 <script>
 
+(function(){
 var P=[[4,2,6,0],[4,4,4,4],[4,7,8,0]],N=['Inspire','Segure','Solte','Segure'];
 var t=null,el=0,tot=0,ph=0,seg=0,pat,orbe=document.getElementById('orbe');
-function fase(){
+function mudaFase(){
   while(pat[ph]===0)ph=(ph+1)%4;
   seg=pat[ph];
   document.getElementById('txt').textContent=N[ph];
@@ -52,15 +53,16 @@ function fase(){
   if(ph===0)orbe.classList.add('g');if(ph===2)orbe.classList.remove('g');
   if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
 }
-function fim(ok){clearInterval(t);t=null;orbe.classList.remove('g');document.getElementById('txt').textContent=ok?'Muito bem':'Pronta?';document.getElementById('conta').textContent='';document.getElementById('go').textContent='Começar';document.getElementById('fase').textContent=ok?'Sinta como seu corpo está agora.':'Sente com a coluna confortável e os ombros soltos.';if(ok)plantou('resp')}
+function termina(ok){clearInterval(t);t=null;orbe.classList.remove('g');document.getElementById('txt').textContent=ok?'Muito bem':'Vamos?';document.getElementById('conta').textContent='';document.getElementById('go').textContent='Começar';document.getElementById('fase').textContent=ok?'Sinta como seu corpo está agora.':'Sente com a coluna confortável e os ombros soltos.';if(ok)plantou('resp')}
 document.getElementById('go').onclick=function(){
-  if(t){fim(false);return}
+  if(t){termina(false);return}
   pat=P[+document.getElementById('pad').value];tot=+document.getElementById('dur').value;el=0;ph=0;
   this.textContent='Parar';document.getElementById('fase').textContent='Respire pelo nariz, no seu ritmo.';
-  fase();document.getElementById('conta').textContent=seg;
-  t=setInterval(function(){el++;seg--;if(el>=tot){fim(true);return}if(seg<=0){ph=(ph+1)%4;fase()}document.getElementById('conta').textContent=seg},1000);
+  mudaFase();document.getElementById('conta').textContent=seg;
+  t=setInterval(function(){el++;seg--;if(el>=tot){termina(true);return}if(seg<=0){ph=(ph+1)%4;mudaFase()}document.getElementById('conta').textContent=seg},1000);
 };
 
+})();
 </script>
 </body>
 </html>
