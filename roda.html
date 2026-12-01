@@ -33,7 +33,7 @@
 <script src="jardim.js"></script>
 <script>
 
-var A=[['Sono','Que tal 1 minuto de respiração lenta antes de dormir?','respirar.html|Respirar'],['Corpo','Seu corpo pede atenção. Um escaneamento corporal ajuda a escutá-lo.','corpo.html|Escanear o corpo'],['Emoções','Registrar como você está já é um cuidado.','checkin.html|Como estou hoje'],['Relações','Escolha uma pessoa querida e mande uma mensagem carinhosa hoje.',''],['Lazer','Reserve 15 minutos hoje só para algo que você gosta.',''],['Propósito','Escreva uma coisa que dá sentido aos seus dias. Pode ser pequena.','']];
+var A=[['Sono','Que tal 1 minuto de respiração lenta antes de dormir?','respirar.html|Respirar'],['Corpo','Seu corpo pede atenção. Um escaneamento corporal pode ajudar a escutá-lo.','corpo.html|Escanear o corpo'],['Emoções','Registrar como você está já é um cuidado.','checkin.html|Como estou hoje'],['Relações','Escolha uma pessoa querida e mande uma mensagem carinhosa hoje.',''],['Lazer','Reserve 15 minutos hoje só para algo que você gosta.',''],['Propósito','Escreva uma coisa que dá sentido aos seus dias. Pode ser pequena.','']];
 var KEY='cs_roda',V=[5,5,5,5,5,5],sl=document.getElementById('sl'),R=[];
 try{R=JSON.parse(localStorage.getItem(KEY)||'[]');if(R.length)V=R[R.length-1].v.slice()}catch(e){}
 A.forEach(function(a,i){sl.insertAdjacentHTML('beforeend','<div class="sl"><label for="s'+i+'"><span>'+a[0]+'</span><b id="n'+i+'">'+V[i]+'</b></label><input type="range" id="s'+i+'" min="0" max="10" step="1" value="'+V[i]+'"></div>')});
@@ -51,7 +51,7 @@ document.getElementById('sv').onclick=function(){
   R.push({d:Date.now(),v:V.slice()});R=R.slice(-20);try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}
   var mn=0;V.forEach(function(v,i){if(v<V[mn])mn=i});var a=A[mn],h='<div class="res fade"><p>A área que mais pede carinho agora é <b>'+a[0]+'</b>.</p><p style="margin-top:8px">'+a[1]+'</p>';
   if(a[2]){var p=a[2].split('|');h+='<a class="btn ouro" href="'+p[0]+'">'+p[1]+'</a>'}
-  if(R.length>1){var pr=R[R.length-2].v,sb=[];V.forEach(function(v,i){if(v>pr[i])sb.push(A[i][0])});if(sb.length)h+='<p style="margin-top:10px">Desde a última vez, melhorou: <b>'+sb.join(', ')+'</b>.</p>'}
+  if(R.length>1){var pr=R[R.length-2].v,sb=[];V.forEach(function(v,i){if(v>pr[i])sb.push(A[i][0])});if(sb.length)h+='<p style="margin-top:10px">Desde a última vez, a sua nota subiu em: <b>'+sb.join(', ')+'</b>.</p>'}
   document.getElementById('res').innerHTML=h+'</div>';plantou('roda');
 };
 desenha();
