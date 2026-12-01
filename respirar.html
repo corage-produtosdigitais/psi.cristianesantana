@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Respirar</title>
+<meta name="theme-color" content="#1f4030">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.orbe{position:relative;width:260px;height:260px;margin:14px auto 8px;display:flex;align-items:center;justify-content:center}
+.orbe i{position:absolute;border-radius:50%;inset:0;background:radial-gradient(circle at 35% 30%,#e9d3a4,#c49a5a 55%,#9c7a40);transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 0 50px rgba(196,154,90,.45)}
+.orbe i:nth-child(1){opacity:.25;transform:scale(.7)}
+.orbe i:nth-child(2){opacity:.45}
+.orbe b{position:relative;z-index:2;font-family:Georgia,serif;font-weight:400;font-size:26px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.orbe.g i{transform:scale(1)}
+.orbe.g i:nth-child(1){transform:scale(1.18)}
+.conta{text-align:center;font-size:44px;font-family:Georgia,serif;color:var(--verde);min-height:54px}
+.fase{text-align:center;color:var(--oliva);min-height:26px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="voltar" href="index.html" aria-label="Voltar">‹</a><div class="nome">Respirar</div></div>
+
+  <h2>Respirar</h2>
+  <p style="margin-bottom:14px">Siga a esfera. Ela cresce quando você inspira e encolhe quando solta o ar.</p>
+  <div class="card">
+    <label for="pad">Ritmo</label>
+    <select id="pad"><option value="0">Calma: 4 · 2 · 6</option><option value="1">Equilíbrio: 4 · 4 · 4 · 4</option><option value="2">Para dormir: 4 · 7 · 8</option></select>
+    <label for="dur">Tempo</label>
+    <select id="dur"><option value="60">1 minuto</option><option value="180" selected>3 minutos</option><option value="300">5 minutos</option></select>
+  </div>
+  <div class="orbe" id="orbe"><i></i><i></i><i></i><b id="txt">Pronta?</b></div>
+  <div class="conta" id="conta"></div>
+  <div class="fase" id="fase">Sente com a coluna confortável e os ombros soltos.</div>
+  <button class="btn" id="go">Começar</button>
+
+  <p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="jardim.js"></script>
+<script>
+
+var P=[[4,2,6,0],[4,4,4,4],[4,7,8,0]],N=['Inspire','Segure','Solte','Segure'];
+var t=null,el=0,tot=0,ph=0,seg=0,pat,orbe=document.getElementById('orbe');
+function fase(){
+  while(pat[ph]===0)ph=(ph+1)%4;
+  seg=pat[ph];
+  document.getElementById('txt').textContent=N[ph];
+  orbe.querySelectorAll('i').forEach(function(i){i.style.transitionDuration=(ph===0||ph===2?seg:1)+'s'});
+  if(ph===0)orbe.classList.add('g');if(ph===2)orbe.classList.remove('g');
+  if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+}
+function fim(ok){clearInterval(t);t=null;orbe.classList.remove('g');document.getElementById('txt').textContent=ok?'Muito bem':'Pronta?';document.getElementById('conta').textContent='';document.getElementById('go').textContent='Começar';document.getElementById('fase').textContent=ok?'Sinta como seu corpo está agora.':'Sente com a coluna confortável e os ombros soltos.';if(ok)plantou('resp')}
+document.getElementById('go').onclick=function(){
+  if(t){fim(false);return}
+  pat=P[+document.getElementById('pad').value];tot=+document.getElementById('dur').value;el=0;ph=0;
+  this.textContent='Parar';document.getElementById('fase').textContent='Respire pelo nariz, no seu ritmo.';
+  fase();document.getElementById('conta').textContent=seg;
+  t=setInterval(function(){el++;seg--;if(el>=tot){fim(true);return}if(seg<=0){ph=(ph+1)%4;fase()}document.getElementById('conta').textContent=seg},1000);
+};
+
+</script>
+</body>
+</html>

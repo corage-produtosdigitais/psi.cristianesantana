@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Autocuidado em 7 dias</title>
+<meta name="theme-color" content="#1f4030">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.hoje{display:flex;align-items:center;gap:14px;background:var(--verde);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:16px}
+.hoje .dia{font-family:Georgia,serif;font-size:44px;line-height:1;color:var(--dourado)}
+.hoje small{display:block;opacity:.85;font-size:15px}
+.trilha{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.bola{aspect-ratio:1;border-radius:50%;border:2px solid #d9ccb5;background:var(--branco);color:var(--verde);font-family:Georgia,serif;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;padding:0}
+.bola.atual{border-color:var(--dourado);box-shadow:0 0 0 4px rgba(196,154,90,.25)}
+.bola.ok{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.bola.sel{transform:scale(1.1)}
+.tarefa .rotulo{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dourado)}
+.tarefa h3{margin:4px 0 8px;font-size:24px}
+.fim{text-align:center;background:linear-gradient(160deg,#fff7e6,#f6e3bd);border:1px solid #e6cf9b;border-radius:18px;padding:22px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="voltar" href="index.html" aria-label="Voltar">‹</a><div class="nome">Autocuidado em 7 dias</div></div>
+
+  <div class="hoje"><div class="dia" id="dd">--</div><div><b id="ds"></b><small id="dm"></small></div></div>
+  <h2>7 dias de autocuidado</h2>
+  <p style="margin-bottom:14px">Um gesto pequeno por dia. Toque no dia para ver e marque quando fizer. Sem pressa e sem cobrança.</p>
+  <div class="trilha" id="trilha"></div>
+  <div class="card tarefa fade" id="tarefa"></div>
+  <div id="premio"></div>
+  <button class="btn claro" id="zera">Recomeçar</button>
+  <p class="aviso">Sugestões gerais de bem-estar. Não substituem acompanhamento psicológico.</p>
+
+  <p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="jardim.js"></script>
+<script>
+
+var D=[
+['Respirar','Faça 3 minutos de respiração guiada em algum momento do dia.','respirar.html|Abrir a respiração'],
+['Escutar o corpo','Faça o escaneamento do corpo e note onde há tensão.','corpo.html|Abrir o escaneamento'],
+['Gratidão','Escreva ou pense em 3 coisas boas de hoje, mesmo pequenas.','checkin.html|Registrar como estou'],
+['Movimento gentil','Caminhe ou alongue por 5 a 10 minutos, no seu ritmo.',''],
+['Conexão','Mande uma mensagem carinhosa para alguém de quem você gosta.',''],
+['Pausa sem tela','Fique 10 minutos sem celular. Olhe pela janela, tome um chá, sinta o cheiro.',''],
+['Carta para si','Escreva uma frase gentil para você mesma, como falaria com uma amiga querida.','roda.html|Ver minha roda']
+];
+var MSG=['Ótimo começo!','Muito bem, você está no seu ritmo.','Mais um dia de cuidado.','Metade do caminho!','Você está firme, continue.','Falta só um!','Sete dias de cuidado com você.'];
+var KEY='cs_desafio2',ok=[];
+try{ok=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+var sel=null;
+function prox(){for(var k=0;k<7;k++)if(!ok[k])return k;return 6}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify(ok))}catch(e){}}
+function desenha(){
+  if(sel===null)sel=prox();
+  var at=prox(),tr=document.getElementById('trilha');tr.innerHTML='';
+  D.forEach(function(d,k){var b=document.createElement('button');b.className='bola'+(ok[k]?' ok':'')+(k===at&&!ok[k]?' atual':'')+(k===sel?' sel':'');b.textContent=ok[k]?'✓':(k+1);b.onclick=function(){sel=k;desenha()};tr.appendChild(b)});
+  var d=D[sel],h='<div class="rotulo">Dia '+(sel+1)+'</div><h3>'+d[0]+'</h3><p>'+d[1]+'</p>';
+  if(d[2]){var p=d[2].split('|');h+='<a class="btn claro" href="'+p[0]+'">'+p[1]+'</a>'}
+  h+=ok[sel]?'<button class="btn claro" id="des">Desmarcar</button>':'<button class="btn" id="fim">Concluí este dia</button>';
+  document.getElementById('tarefa').innerHTML=h;
+  var f=document.getElementById('fim');if(f)f.onclick=function(){ok[sel]=true;salva();JARDIM.planta('des');toast(MSG[sel]);if(ok.filter(Boolean).length<7)sel=prox();desenha()};
+  var x=document.getElementById('des');if(x)x.onclick=function(){ok[sel]=false;salva();desenha()};
+  document.getElementById('premio').innerHTML=ok.filter(Boolean).length===7?'<div class="fim fade"><h3>Você concluiu os 7 dias</h3><p style="margin:8px 0">Cuidar de si é um caminho. Se quiser conversar sobre o que sentiu, a Cris está por aqui.</p><a class="btn ouro" href="cadastro.html?i=Psicoterapia">Falar com a Cris</a></div>':'';
+}
+document.getElementById('zera').onclick=function(){ok=[];sel=null;salva();desenha()};
+var hj=new Date(),ms=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],ds=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+document.getElementById('dd').textContent=hj.getDate();
+document.getElementById('ds').textContent='Hoje é '+ds[hj.getDay()];
+document.getElementById('dm').textContent=ms[hj.getMonth()]+' de '+hj.getFullYear();
+desenha();
+
+</script>
+</body>
+</html>

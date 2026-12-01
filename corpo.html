@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escaneamento do corpo</title>
+<meta name="theme-color" content="#1f4030">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.trilha{position:relative;margin:10px 0 14px;padding-left:6px}
+.trilha:before{content:"";position:absolute;left:21px;top:14px;bottom:14px;width:2px;background:linear-gradient(#e2d9c8,#c49a5a55,#e2d9c8)}
+.no{display:flex;align-items:center;gap:16px;padding:7px 0;position:relative;color:#9aa39c;transition:all .6s}
+.no i{width:32px;height:32px;border-radius:50%;background:var(--branco);border:2px solid #d9ccb5;flex:0 0 32px;transition:all .6s;position:relative;z-index:1}
+.no span{font-family:Georgia,serif;font-size:19px}
+.no.fez{color:var(--oliva)}.no.fez i{background:var(--oliva);border-color:var(--oliva)}
+.no.on{color:var(--verde);transform:translateX(6px)}
+.no.on i{background:radial-gradient(circle at 35% 30%,#f0dcae,#c49a5a);border-color:#c49a5a;transform:scale(1.35);box-shadow:0 0 0 7px rgba(196,154,90,.22),0 0 26px rgba(196,154,90,.8);animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 12px rgba(196,154,90,.1),0 0 34px rgba(196,154,90,.9)}}
+.tx{text-align:center;min-height:96px}
+.tx h3{margin-bottom:4px}
+.row2{display:flex;gap:10px}.row2 .btn{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="voltar" href="index.html" aria-label="Voltar">‹</a><div class="nome">Escaneamento do corpo</div></div>
+
+  <h2>Escaneamento do corpo</h2>
+  <p style="margin-bottom:6px">Uma luz suave desce pelo corpo, da cabeça aos pés. Cerca de 3 minutos, sentada ou deitada.</p>
+  <div class="trilha" id="tr"><div class="no" id="n0"><i></i><span>Cabeça e rosto</span></div><div class="no" id="n1"><i></i><span>Pescoço e ombros</span></div><div class="no" id="n2"><i></i><span>Braços e mãos</span></div><div class="no" id="n3"><i></i><span>Peito</span></div><div class="no" id="n4"><i></i><span>Barriga e quadril</span></div><div class="no" id="n5"><i></i><span>Pernas</span></div><div class="no" id="n6"><i></i><span>Pés</span></div></div>
+  <div class="card tx" id="tx"><p>Quando quiser, toque em Começar.</p></div>
+  <div class="row2"><button class="btn claro" id="pv" disabled>Voltar</button><button class="btn" id="go">Começar</button></div>
+  <p class="aviso">Se algum pensamento surgir, só note e volte para o corpo.</p>
+
+  <p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="jardim.js"></script>
+<script>
+
+var Z=[['Cabeça e rosto','Solte a testa, as sobrancelhas e a mandíbula. Deixe a língua descansar.'],['Pescoço e ombros','Deixe os ombros descerem, como se alguém tirasse um peso deles.'],['Braços e mãos','Sinta o peso dos braços. Abra os dedos devagar.'],['Peito','Perceba o peito subir e descer. Sem mudar nada, só observe.'],['Barriga e quadril','Amoleça a barriga. Sinta o apoio do quadril na cadeira ou na cama.'],['Pernas','Sinta o peso das pernas. Deixe-as pesadas e soltas.'],['Pés','Sinta os pés, os dedos, o apoio. Agora respire fundo e sinta o corpo inteiro.']];
+var i=-1,t=null,sec=0,D=22;
+function liga(){
+  for(var k=0;k<7;k++){var n=document.getElementById('n'+k);n.classList.toggle('on',k===i);n.classList.toggle('fez',i>=0&&k<i)}
+  if(i<0||i>=Z.length)return;
+  document.getElementById('tx').innerHTML='<div class="fade"><h3>'+Z[i][0]+'</h3><p>'+Z[i][1]+'</p></div>';
+  document.getElementById('pv').disabled=i===0;sec=0;
+}
+function avanca(d){
+  i+=d;if(i<0)i=0;
+  if(i>=Z.length){clearInterval(t);t=null;for(var k=0;k<7;k++){var n=document.getElementById('n'+k);n.classList.remove('on');n.classList.add('fez')}document.getElementById('tx').innerHTML='<div class="fade"><h3>Pronto</h3><p>Mexa os dedos, espreguice e abra os olhos quando quiser.</p></div>';document.getElementById('go').textContent='Fazer de novo';i=-1;plantou('corpo');return}
+  liga();
+}
+document.getElementById('go').onclick=function(){
+  if(i===-1&&!t){i=0;liga();this.textContent='Pular para o próximo';clearInterval(t);t=setInterval(function(){sec++;if(sec>=D)avanca(1)},1000);return}
+  avanca(1);
+};
+document.getElementById('pv').onclick=function(){avanca(-1)};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roda do bem-estar</title>
+<meta name="theme-color" content="#1f4030">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.radar{display:block;margin:6px auto 14px;max-width:320px;width:100%}
+.sl{margin-bottom:12px}
+.sl label{display:flex;justify-content:space-between}
+.sl input[type=range]{padding:0;border:0;background:none;margin:6px 0 0;accent-color:#5f7355;height:34px}
+.res{background:linear-gradient(160deg,#fffaf0,#f4e8d0);border:1px solid #e6cf9b;border-radius:18px;padding:20px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="voltar" href="index.html" aria-label="Voltar">‹</a><div class="nome">Roda do bem-estar</div></div>
+
+  <h2>Roda do bem-estar</h2>
+  <p style="margin-bottom:6px">Dê uma nota de 0 a 10 para como você está em cada área. Não existe resposta certa.</p>
+  <svg class="radar" id="rd" viewBox="0 0 320 320" role="img" aria-label="Roda do bem-estar"></svg>
+  <div id="sl"></div>
+  <button class="btn" id="sv">Salvar minha roda</button>
+  <div id="res"></div>
+  <p class="aviso">Serve para você se observar. Não é avaliação nem diagnóstico.</p>
+
+  <p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="jardim.js"></script>
+<script>
+
+var A=[['Sono','Que tal 1 minuto de respiração lenta antes de dormir?','respirar.html|Respirar'],['Corpo','Seu corpo pede atenção. Um escaneamento corporal ajuda a escutá-lo.','corpo.html|Escanear o corpo'],['Emoções','Registrar como você está já é um cuidado.','checkin.html|Como estou hoje'],['Relações','Escolha uma pessoa querida e mande uma mensagem carinhosa hoje.',''],['Lazer','Reserve 15 minutos hoje só para algo que você gosta.',''],['Propósito','Escreva uma coisa que dá sentido aos seus dias. Pode ser pequena.','']];
+var KEY='cs_roda',V=[5,5,5,5,5,5],sl=document.getElementById('sl'),R=[];
+try{R=JSON.parse(localStorage.getItem(KEY)||'[]');if(R.length)V=R[R.length-1].v.slice()}catch(e){}
+A.forEach(function(a,i){sl.insertAdjacentHTML('beforeend','<div class="sl"><label for="s'+i+'"><span>'+a[0]+'</span><b id="n'+i+'">'+V[i]+'</b></label><input type="range" id="s'+i+'" min="0" max="10" step="1" value="'+V[i]+'"></div>')});
+function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/6,r=v*12;return [160+r*Math.cos(a),160+r*Math.sin(a)]}
+function desenha(){
+  var s='';
+  [2,4,6,8,10].forEach(function(k){s+='<polygon points="'+A.map(function(_,i){return pt(i,k).join(',')}).join(' ')+'" fill="none" stroke="#e2d9c8" stroke-width="1"/>'});
+  A.forEach(function(a,i){var p=pt(i,10),q=pt(i,11.9);s+='<line x1="160" y1="160" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#e2d9c8"/><text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="middle" font-size="13" fill="#1f4030" font-family="Georgia,serif">'+a[0]+'</text>'});
+  s+='<polygon points="'+V.map(function(v,i){return pt(i,v).join(',')}).join(' ')+'" fill="rgba(196,154,90,.35)" stroke="#c49a5a" stroke-width="2.5" stroke-linejoin="round"/>';
+  V.forEach(function(v,i){var p=pt(i,v);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#1f4030"/>'});
+  document.getElementById('rd').innerHTML=s;
+}
+sl.addEventListener('input',function(e){var i=+e.target.id.slice(1);V[i]=+e.target.value;document.getElementById('n'+i).textContent=V[i];desenha()});
+document.getElementById('sv').onclick=function(){
+  R.push({d:Date.now(),v:V.slice()});R=R.slice(-20);try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}
+  var mn=0;V.forEach(function(v,i){if(v<V[mn])mn=i});var a=A[mn],h='<div class="res fade"><p>A área que mais pede carinho agora é <b>'+a[0]+'</b>.</p><p style="margin-top:8px">'+a[1]+'</p>';
+  if(a[2]){var p=a[2].split('|');h+='<a class="btn ouro" href="'+p[0]+'">'+p[1]+'</a>'}
+  if(R.length>1){var pr=R[R.length-2].v,sb=[];V.forEach(function(v,i){if(v>pr[i])sb.push(A[i][0])});if(sb.length)h+='<p style="margin-top:10px">Desde a última vez, melhorou: <b>'+sb.join(', ')+'</b>.</p>'}
+  document.getElementById('res').innerHTML=h+'</div>';plantou('roda');
+};
+desenha();
+
+</script>
+</body>
+</html>

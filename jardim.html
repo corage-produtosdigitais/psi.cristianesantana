@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meu jardim</title>
+<meta name="theme-color" content="#1f4030">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.jd{display:block;width:100%;border-radius:20px;background:linear-gradient(#f7f3ec 0%,#efe8db 55%,#cfdcc1 100%);border:1px solid #e6dccb}
+@keyframes bal{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:bal 4s ease-in-out infinite}
+@keyframes nasce{from{transform:scale(0)}to{transform:scale(1)}}
+.nv{transform-box:fill-box;transform-origin:50% 100%;animation:nasce 1.2s ease-out both}
+.lg{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px;font-size:15px}
+.lg span{display:flex;align-items:center;gap:6px}.lg i{width:14px;height:14px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="voltar" href="index.html" aria-label="Voltar">‹</a><div class="nome">Meu jardim</div></div>
+
+  <h2>Meu jardim</h2>
+  <p style="margin-bottom:12px" id="sub"></p>
+  <svg class="jd" id="jd" viewBox="0 0 360 280" role="img" aria-label="Seu jardim"></svg>
+  <div class="lg">
+    <span><i style="background:#8f86b8"></i>Respirar</span><span><i style="background:#c49a5a"></i>Como estou</span><span><i style="background:#c0765a"></i>Âncora</span><span><i style="background:#d49aa0"></i>Corpo</span><span><i style="background:#6f9c97"></i>Roda</span><span><i style="background:#f3e6c8;border:1px solid #d6c9ae"></i>Autocuidado</span>
+  </div>
+  <p style="margin-top:14px">Cada prática que você faz planta uma flor. Seu jardim cresce no seu ritmo, e nada aqui é cobrança.</p>
+  <p class="aviso">O jardim fica só no seu aparelho.</p>
+
+  <p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="jardim.js"></script>
+<script>
+
+var L=JARDIM.lista().slice(-60),s='';
+function rnd(i){var x=Math.sin(i*97.13+3.7)*10000;return x-Math.floor(x)}
+var it=L.map(function(f,i){return {f:f,i:i,x:24+rnd(i)*312,y:150+rnd(i+50)*105}}).sort(function(a,b){return a.y-b.y});
+it.forEach(function(o){
+  var sc=.55+(o.y-150)/105*.6,c=JARDIM.cores[o.f.t]||'#c49a5a',h=34+rnd(o.i+9)*26,nova=(Date.now()-o.f.d)<8e5;
+  var cen=o.f.t==='des'?'#c49a5a':'#f7e9b5',p='';
+  for(var k=0;k<6;k++)p+='<ellipse cx="0" cy="-8" rx="4.5" ry="8" fill="'+c+'" stroke="'+(o.f.t==='des'?'#d6c9ae':'none')+'" stroke-width=".8" transform="rotate('+(k*60)+')"/>';
+  s+='<g transform="translate('+o.x.toFixed(1)+','+o.y.toFixed(1)+') scale('+sc.toFixed(2)+')"><g class="'+(nova?'nv':'fl')+'" style="animation-delay:-'+(rnd(o.i+3)*4).toFixed(1)+'s"><path d="M0 0 C-2 -'+(h*.4)+' 2 -'+(h*.7)+' 0 -'+h+'" stroke="#5f7355" stroke-width="2.2" fill="none"/><path d="M0 -'+(h*.35)+' q-12 -2 -14 -12 q11 0 14 12z" fill="#7f9a6e"/><g transform="translate(0,-'+h+')">'+p+'<circle r="3.6" fill="'+cen+'"/></g></g></g>';
+});
+document.getElementById('jd').innerHTML='<ellipse cx="180" cy="300" rx="260" ry="90" fill="#bcd0ad" opacity=".6"/>'+s;
+var n=JARDIM.lista().length;
+document.getElementById('sub').textContent=n?(n===1?'Você já tem 1 flor.':'Você já tem '+n+' flores.'):'Seu jardim está esperando a primeira flor. Faça uma prática para plantá-la.';
+
+</script>
+</body>
+</html>

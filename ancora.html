@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Âncora dos 5 sentidos</title>
+<meta name="theme-color" content="#1f4030">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.pass{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dourado)}
+.bolas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.bl{width:58px;height:58px;border-radius:50%;border:2px solid var(--dourado);background:var(--branco);cursor:pointer;transition:all .25s;padding:0}
+.bl.on{background:var(--dourado);transform:scale(1.12);box-shadow:0 0 0 6px rgba(196,154,90,.22)}
+.big{font-family:Georgia,serif;font-size:72px;color:var(--dourado);line-height:1;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="voltar" href="index.html" aria-label="Voltar">‹</a><div class="nome">Âncora dos 5 sentidos</div></div>
+
+  <h2>Âncora dos 5 sentidos</h2>
+  <p style="margin-bottom:14px">Para quando a cabeça acelera. Perceber o que está ao redor traz você de volta ao agora.</p>
+  <div class="card fade" id="c"></div>
+  <button class="btn" id="nx" disabled>Próximo</button>
+
+  <p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="jardim.js"></script>
+<script>
+
+var S=[[5,'coisas que você vê','Olhe ao redor e perceba cada uma. Toque em uma bolinha para cada coisa.'],[4,'coisas que você toca','A roupa, a cadeira, o chão sob os pés. Toque em uma bolinha para cada uma.'],[3,'sons que você ouve','Os mais perto e os mais longe.'],[2,'cheiros que você sente','Se não sentir nenhum, lembre de dois cheiros de que você gosta.'],[1,'gosto que você percebe','Pode ser o gosto da boca agora. Depois, respire fundo uma vez.']];
+var k=0,n=0;
+function mostra(){
+  var s=S[k],h='<div class="pass">Passo '+(k+1)+' de 5</div><div class="big">'+s[0]+'</div><h3 style="text-align:center">'+s[1]+'</h3><p style="text-align:center;margin-top:6px">'+s[2]+'</p><div class="bolas">';
+  for(var i=0;i<s[0];i++)h+='<button class="bl" aria-label="Percebi"></button>';
+  document.getElementById('c').innerHTML=h+'</div>';n=0;
+  var b=document.getElementById('nx');b.disabled=true;b.textContent=k===4?'Concluir':'Próximo';
+  document.querySelectorAll('.bl').forEach(function(x){x.onclick=function(){if(x.classList.contains('on'))return;x.classList.add('on');n++;if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}if(n>=s[0])b.disabled=false}});
+}
+document.getElementById('nx').onclick=function(){
+  if(k<4){k++;mostra();return}
+  document.getElementById('c').innerHTML='<div class="big" style="font-size:54px">✓</div><h3 style="text-align:center;margin-top:8px">Você está aqui, agora</h3><p style="text-align:center;margin-top:6px">Respire fundo mais uma vez. Se precisar, repita quando quiser.</p>';
+  this.textContent='Fazer de novo';this.onclick=function(){location.reload()};plantou('anc');
+};
+mostra();
+
+</script>
+</body>
+</html>
